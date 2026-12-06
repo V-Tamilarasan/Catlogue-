@@ -35,6 +35,7 @@ let imgCache = {};
 let admin = sessionStorage.getItem('cat_admin') === '1';
 let usingFile = false;
 let fileData = null;   // last hosted catalogue-data.json (used as a photo fallback)
+let fileErr = '';      // why the hosted catalogue-data.json could not be used (shown to admin)
 
 // ---- IndexedDB for photos ----
 let _db = null;
@@ -79,12 +80,15 @@ async function boot(){
   const localAt = +localStorage.getItem('cat_updated') || 0;
   S = {...DEF, ...LS.get('cat_settings',{})};
   P = localP || [];
-  imgCache = {}; usingFile = false; fileData = null;
+  imgCache = {}; usingFile = false; fileData = null; fileErr = '';
   let file = null;
-  try{
+  if(location.protocol === 'file:') fileErr = 'Opened from your computer (file://). Customers need the hosted web link; the hosted catalogue-data.json cannot be read this way.';
+  else try{
     const r = await fetch('catalogue-data.json?t='+Date.now(),{cache:'no-store'});
     if(r.ok) file = await r.json();
-  }catch(e){}
+    else fileErr = 'catalogue-data.json was not found on your hosting (error ' + r.status + '). Upload it next to index.html.';
+  }catch(e){ fileErr = 'catalogue-data.json could not be loaded or is not valid/complete (' + e.message + '). Re-export and upload it again; if it is very large, use fewer or smaller photos.'; }
+  if(file && !Array.isArray(file.products)) fileErr = 'catalogue-data.json has no products list. Re-export it from Settings.';
   if(file && Array.isArray(file.products)){
     fileData = file;
     const fileAt = Date.parse(file.exportedAt) || 0;
@@ -1177,6 +1181,7 @@ renderProduct = async function(id){
 // ======= INIT =======
 (async function init(){
   await boot(); applyTheme(); updateShell();
+  if(fileErr){ console.warn('[catalogue] ' + fileErr); if(admin) setTimeout(()=>alert('Customers cannot see your catalogue yet:\n\n' + fileErr), 600); }
   const h = location.hash.slice(1);
   if(h.startsWith('p-')) showPage('product', h.slice(2)); else showPage('home');
 })();
