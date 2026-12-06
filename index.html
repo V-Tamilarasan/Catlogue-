@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Our Showroom — Catalogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo" id="sb-logo">OUR<br/>SHOWROOM</div>
+  <nav class="sidebar-nav">
+    <button class="nav-item" data-page="home"><span class="nav-icon">🏠</span><span class="nav-label">HOME</span></button>
+    <button class="nav-item" data-page="catalogue"><span class="nav-icon">📚</span><span class="nav-label">CATALOGUE</span></button>
+    <button class="nav-item admin-only" data-page="add"><span class="nav-icon">➕</span><span class="nav-label">ADD PRODUCT</span></button>
+    <button class="nav-item admin-only" data-page="settings"><span class="nav-icon">⚙️</span><span class="nav-label">SETTINGS</span></button>
+    <button class="nav-item nav-auth" id="nav-auth"><span class="nav-icon">🔐</span><span class="nav-label" id="nav-auth-label">Admin Login</span></button>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-stat-label">PRODUCTS</div>
+    <div class="sidebar-stat" id="sb-count">0</div>
+    <div class="sidebar-stat-label" style="margin-top:.5rem">BRANDS</div>
+    <div class="sidebar-stat" id="sb-brands">0</div>
+  </div>
+</aside>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="navbar-breadcrumb" id="navbar-breadcrumb"></div>
+  <div class="navbar-right">
+    <span class="admin-badge admin-only">ADMIN</span>
+    <button class="nav-pill" id="nav-dark" title="Dark mode">🌙</button>
+  </div>
+</header>
+
+<main class="main-wrap">
+
+  <!-- HOME -->
+  <section class="page" id="page-home">
+    <div class="hero-card">
+      <div class="hero-title" id="h-title">Our Showroom</div>
+      <div class="hero-sub" id="h-tagline"></div>
+      <div class="hero-actions">
+        <button class="gd-act-primary" id="h-browse">Browse catalogue</button>
+        <button class="gd-act-icon wa-btn" id="h-wa">💬 WhatsApp us</button>
+      </div>
+    </div>
+    <div class="stat-grid" id="stat-grid"></div>
+    <div class="dash-section-title">NEW ARRIVALS</div>
+    <div class="product-grid" id="home-new"></div>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section class="page" id="page-catalogue">
+    <div class="section-header">CATALOGUE</div>
+    <div class="lib-toolbar">
+      <div class="sort-pills" id="sort-pills">
+        <button class="pill active" data-sort="added">Newest</button>
+        <button class="pill" data-sort="low">Price: Low → High</button>
+        <button class="pill" data-sort="high">Price: High → Low</button>
+        <button class="pill" data-sort="name">Name</button>
+      </div>
+      <input class="field search-field" id="cat-search" type="search" placeholder="Search products…"/>
+    </div>
+    <div class="filter-panel">
+      <div class="frow"><div class="flabel">Category</div><div class="chips" id="f-cats"></div></div>
+      <div class="frow" id="row-type"><div class="flabel">Type</div><div class="chips" id="f-types"></div></div>
+      <div class="frow" id="row-brand"><div class="flabel">Brand</div><div class="chips" id="f-brands"></div></div>
+    </div>
+    <div class="result-bar">
+      <span id="result-count"></span>
+      <button class="link-btn" id="clear-filters" style="display:none">Clear filters</button>
+    </div>
+    <div class="product-grid" id="product-grid"></div>
+  </section>
+
+  <!-- PRODUCT -->
+  <section class="page" id="page-product">
+    <div id="product-content"></div>
+  </section>
+
+  <!-- ADD / EDIT FORM -->
+  <section class="page" id="page-form">
+    <div class="form-page-wrap">
+      <div class="form-page-title" id="form-page-title">ADD PRODUCT</div>
+      <div class="addgame-layout">
+        <div class="addgame-cover-col">
+          <label class="cover-upload-box">
+            <span>📷 Add photos<br/>(up to 6)</span>
+            <input type="file" id="f-photos" accept="image/*" multiple hidden/>
+          </label>
+          <button type="button" class="paste-btn" id="btn-paste">📋 Paste photo</button>
+          <div class="paste-hint">or press Ctrl+V</div>
+          <div class="photo-grid" id="photo-grid"></div>
+        </div>
+        <div class="form-fields">
+          <input class="field" id="f-name" placeholder="Product name *"/>
+          <div class="field-row">
+            <select class="field" id="f-category"></select>
+            <select class="field" id="f-stock"></select>
+          </div>
+          <div class="field-row">
+            <input class="field" id="f-type" list="type-list" placeholder="Type (e.g. Refrigerator)"/>
+            <input class="field" id="f-brand" list="brand-list" placeholder="Brand"/>
+          </div>
+          <datalist id="type-list"></datalist>
+          <datalist id="brand-list"></datalist>
+          <div class="field-row">
+            <input class="field" id="f-price" type="number" min="0" step="any" placeholder="Price (₹) *"/>
+            <input class="field" id="f-mrp" type="number" min="0" step="any" placeholder="MRP (₹)"/>
+          </div>
+          <textarea class="field" id="f-desc" rows="7"></textarea>
+          <button class="save-btn" id="btn-save">SAVE PRODUCT</button>
+          <button class="cancel-btn" id="btn-cancel-form">CANCEL</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="page" id="page-settings">
+    <div class="section-header">SETTINGS</div>
+    <div class="settings-list">
+      <div class="setting-row">
+        <div><div class="setting-title">Dark mode</div><div class="setting-sub">Only on this device</div></div>
+        <button class="toggle-btn" id="dark-toggle">OFF</button>
+      </div>
+      <div class="setting-row col">
+        <div><div class="setting-title">Accent colour</div><div class="setting-sub">Shared with all visitors</div></div>
+        <div class="swatches" id="swatches"></div>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-title">Card size</div><div class="setting-sub">Shared with all visitors</div></div>
+        <div class="grid-size-btns">
+          <button class="grid-size-btn" data-size="small">S</button>
+          <button class="grid-size-btn" data-size="medium">M</button>
+          <button class="grid-size-btn" data-size="large">L</button>
+        </div>
+      </div>
+      <div class="setting-row col">
+        <div class="setting-title">Shop details</div>
+        <input class="field" id="s-shopname" placeholder="Shop name"/>
+        <input class="field" id="s-tagline" placeholder="Tagline"/>
+        <input class="field" id="s-phone" placeholder="WhatsApp number with country code (e.g. 919876543210)"/>
+        <input class="field" id="s-url" placeholder="Website address (used in shared links)"/>
+        <button class="export-btn" id="s-save-shop">Save details</button>
+      </div>
+      <div class="setting-row col">
+        <div class="setting-title">Change admin password</div>
+        <input class="field" id="s-newpass" type="password" placeholder="New password (min 6 characters)"/>
+        <button class="export-btn" id="s-save-pass">Change password</button>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-title">Export catalogue</div><div class="setting-sub">Download a backup file</div></div>
+        <button class="export-btn" id="export-btn">Export</button>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-title">Import catalogue</div><div class="setting-sub">Load a catalogue-data.json file</div></div>
+        <label class="import-btn">Choose file<input type="file" id="import-file-input" accept=".json,application/json" hidden/></label>
+      </div>
+      <div class="setting-row danger-row">
+        <div><div class="setting-title">Delete all products</div><div class="setting-sub">Removes them for every visitor</div></div>
+        <button class="danger-btn" id="clear-btn">Delete all</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- LOGIN MODAL -->
+<div class="overlay" id="login-modal">
+  <div class="modal-box">
+    <div class="modal-hdr"><div class="modal-ttl">ADMIN LOGIN</div><button class="modal-x" id="login-close">✕</button></div>
+    <input class="field" id="login-pass" type="password" placeholder="Password" autocomplete="current-password"/>
+    <div class="login-err" id="login-err"></div>
+    <button class="save-btn" id="login-go" style="margin-top:.6rem">LOGIN</button>
+  </div>
+</div>
+
+<!-- IMPORT MODAL -->
+<div class="overlay" id="import-modal">
+  <div class="modal-box">
+    <div class="modal-hdr"><div class="modal-ttl">IMPORT</div><button class="modal-x" id="import-modal-close">✕</button></div>
+    <div class="import-text" id="import-preview-text"></div>
+    <div style="display:flex;flex-direction:column;gap:.5rem">
+      <button class="save-btn" id="import-confirm-btn">MERGE</button>
+      <button class="danger-btn" id="import-replace-btn" style="padding:.55rem">REPLACE ALL</button>
+      <button class="cancel-btn" id="import-cancel-btn">CANCEL</button>
+    </div>
+  </div>
+</div>
+
+<!-- CROP MODAL -->
+<div class="overlay" id="crop-modal">
+  <div class="modal-box crop-box">
+    <div class="modal-hdr"><div class="modal-ttl">CROP PHOTO</div></div>
+    <div class="crop-stage"><canvas id="crop-cv"></canvas></div>
+    <div class="crop-ratio" id="crop-ratio">
+      <button type="button" data-r="0" class="active">Free</button>
+      <button type="button" data-r="4:5">4:5</button>
+      <button type="button" data-r="1:1">1:1</button>
+      <button type="button" data-r="3:4">3:4</button>
+      <button type="button" data-r="4:3">4:3</button>
+      <button type="button" data-r="16:9">16:9</button>
+      <span>Drag to move · drag corners to resize</span>
+    </div>
+    <div class="crop-actions">
+      <button class="cancel-btn" id="crop-cancel">CANCEL</button>
+      <button class="cancel-btn" id="crop-full">USE FULL PHOTO</button>
+      <button class="save-btn" id="crop-ok">CROP</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="supabase-patch.js"></script>
+</body>
+</html>
